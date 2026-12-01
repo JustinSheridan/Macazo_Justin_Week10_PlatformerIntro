@@ -12,6 +12,8 @@
   <component name="ChangeListManager">
     <list default="true" id="6c2b6652-589c-4265-8190-61ecd93e461f" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.Macazo_Justin_Week10_PlatformerIntro/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Macazo_Justin_Week10_PlatformerIntro/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Animation/Controller/DigWarrior.controller" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Animation/Controller/DigWarrior.controller" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/PlayerController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/PlayerController.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -116,7 +118,8 @@
       <updated>1795653473145</updated>
       <workItem from="1795653474308" duration="164000" />
       <workItem from="1795653663242" duration="2844000" />
-      <workItem from="1795659401503" duration="1648000" />
+      <workItem from="1795659401503" duration="3197000" />
+      <workItem from="1796103624406" duration="2922000" />
     </task>
     <servers />
   </component>

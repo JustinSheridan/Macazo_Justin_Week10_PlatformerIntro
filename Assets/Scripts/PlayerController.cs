@@ -3,8 +3,6 @@ using UnityEngine.InputSystem;
 
 public class PlayerController : MonoBehaviour
 {
-    // Debug.DrawRay(transform.position, Vector3.down * 1f, Color.red);
-
     public enum FacingDirection
     {
         left, right
@@ -21,6 +19,15 @@ public class PlayerController : MonoBehaviour
     [Header("Vertical")]
     public float apexHeight = 3f;
     public float apexTime = 0.5f;
+    
+    [Header("Air Control & Limits")]
+    public float terminalHorizontal = 5f;
+    public float terminalVertical = 15f;
+    
+    [Header("Jump Feel")]
+    public float coyoteTime = 0.2f;
+    public float jumpBufferTime = 0.1f;
+    public float jumpCutMultiplier = 1.5f;
 
     [Header("Ground Checking")]
     public Vector2 groundCheckOffset = new (0f, -0.65f);
@@ -33,11 +40,15 @@ public class PlayerController : MonoBehaviour
 
     private float gravity;
     private float jumpVelocity;
-    private float terminalVelocity;
 
     private FacingDirection facingDirection = FacingDirection.right;
     private bool isGrounded = false;
-    private bool isJumping = false;
+    
+    // New Jump Mechanics
+    private bool canJump = false;
+    private float lastGroundedTime = -999f;
+    private float lastJumpInputTime = -999f;
+    private bool isJumpHeld = false;
 
     private Keyboard keyboard;
 
@@ -50,8 +61,7 @@ public class PlayerController : MonoBehaviour
 
         gravity = -2 * apexHeight / Mathf.Pow(apexTime, 2);
         jumpVelocity = 2 * apexHeight / apexTime;
-        terminalVelocity = -2 * jumpVelocity;
-
+        
         keyboard = Keyboard.current;
     }
 
@@ -73,10 +83,13 @@ public class PlayerController : MonoBehaviour
             facingDirection = FacingDirection.right;
         }
 
-        if (keyboard.spaceKey.wasPressedThisFrame && isGrounded)
+        if (keyboard.spaceKey.wasPressedThisFrame)
         {
-            isJumping = true;
+            lastJumpInputTime = Time.time;
         }
+
+        // Track if jump is held for variable height
+        isJumpHeld = keyboard.spaceKey.isPressed;
 
         MovementUpdate(playerInput);
     }
@@ -86,7 +99,8 @@ public class PlayerController : MonoBehaviour
         if (playerInput.x != 0)
         {
             velocity.x += acceleration * playerInput.x * Time.deltaTime;
-            velocity.x = Mathf.Clamp(velocity.x, -maxSpeed, maxSpeed);
+            
+            velocity.x = Mathf.Clamp(velocity.x, -terminalHorizontal, terminalHorizontal);
         }
         else
         {
@@ -96,20 +110,41 @@ public class PlayerController : MonoBehaviour
 
     private void FixedUpdate()
     {
+        // Check if grounded AND for coyote time
+        if (isGrounded || (Time.time - lastGroundedTime) < coyoteTime)
+        {
+            canJump = true;
+        }
+        else
+        {
+            canJump = false;
+        }
+
+        // If last jump is within buffer, can jump
+        if ((Time.time - lastJumpInputTime) < jumpBufferTime && canJump)
+        {
+            velocity.y = jumpVelocity;
+            canJump = false;
+            lastJumpInputTime = -9999f; // Clear buffer using subtraction :P
+            isGrounded = false;
+        }
+
         if (!isGrounded)
         {
             velocity.y += gravity * Time.fixedDeltaTime;
-            velocity.y = Mathf.Clamp(velocity.y, terminalVelocity, velocity.y);
+            
+            // If the player releases the jump button while moving up, increase gravity
+            if (velocity.y > 0 && !isJumpHeld)
+            {
+                velocity.y += gravity * jumpCutMultiplier * Time.fixedDeltaTime;
+            }
+            
+            velocity.y = Mathf.Clamp(velocity.y, -terminalVertical, float.MaxValue);
         }
         else
         {
             velocity.y = 0;
-        }
-
-        if (isJumping)
-        {
-            isJumping = false;
-            velocity.y = jumpVelocity;
+            lastGroundedTime = Time.time;
         }
 
         body2D.linearVelocity = velocity;
@@ -122,15 +157,6 @@ public class PlayerController : MonoBehaviour
             groundCheckSize,
             0,
             groundCheckMask);
-        if (!isGrounded)
-        {
-            Debug.Log("player is airborn");
-        }
-        else
-        {
-            Debug.Log("player is grounded");
-        }
-
     }
 
     public bool IsWalking()
