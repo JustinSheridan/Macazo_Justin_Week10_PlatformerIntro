@@ -12,8 +12,6 @@
   <component name="ChangeListManager">
     <list default="true" id="6c2b6652-589c-4265-8190-61ecd93e461f" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.Macazo_Justin_Week10_PlatformerIntro/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Macazo_Justin_Week10_PlatformerIntro/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Animation/Controller/DigWarrior.controller" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Animation/Controller/DigWarrior.controller" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/PlayerController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/PlayerController.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
